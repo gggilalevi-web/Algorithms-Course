@@ -12,13 +12,16 @@ const nextConfig: NextConfig = {
     "/demo/salon-k7x2.html": ["./src/demo-assets/salon-k7x2.html"],
     "/demo/salon-6cc5.html": ["./src/demo-assets/salon-6cc5.html"],
   },
-  // Live-demo boards are static sites on GitHub Pages; serve them under this
-  // domain. Open them as /community-board-demo/index.html so relative links resolve.
+  // Live-demo boards are static sites on GitHub Pages (repos named community-board-*);
+  // serve them under this domain. Open them as /community-board-demo/index.html so
+  // relative links resolve.
   async rewrites() {
-    return ["community-board-demo", "community-board-rehearsal"].map((name) => ({
-      source: `/${name}/:path+`,
-      destination: `https://gggilalevi-web.github.io/${name}/:path+`,
-    }));
+    return [
+      {
+        source: "/:board(community-board-[a-z0-9-]+)/:path+",
+        destination: "https://gggilalevi-web.github.io/:board/:path+",
+      },
+    ];
   },
 };
 
