@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
     "/demo/salon-k7x2.html": ["./src/demo-assets/salon-k7x2.html"],
     "/demo/salon-6cc5.html": ["./src/demo-assets/salon-6cc5.html"],
   },
+  // Live-demo boards are static sites on GitHub Pages; serve them under this
+  // domain. Open them as /community-board-demo/index.html so relative links resolve.
+  async rewrites() {
+    return ["community-board-demo", "community-board-rehearsal"].map((name) => ({
+      source: `/${name}/:path+`,
+      destination: `https://gggilalevi-web.github.io/${name}/:path+`,
+    }));
+  },
 };
 
 export default nextConfig;
